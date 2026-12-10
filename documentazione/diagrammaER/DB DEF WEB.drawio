@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Pagina-1" id="hISiTICrzaA22zFgCFNM">
-    <mxGraphModel dx="984" dy="2905" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="473" dy="2611" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1458,10 +1458,10 @@
         <mxCell id="OkaHNvmNrRIdM4LqRzYP-491" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="(0,1)" vertex="1">
           <mxGeometry height="30" width="60" x="6406" y="-910" as="geometry" />
         </mxCell>
-        <mxCell id="OkaHNvmNrRIdM4LqRzYP-492" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="(1,N)" vertex="1">
+        <mxCell id="OkaHNvmNrRIdM4LqRzYP-492" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="(0,N)" vertex="1">
           <mxGeometry height="30" width="60" x="6510" y="-930" as="geometry" />
         </mxCell>
-        <mxCell id="OkaHNvmNrRIdM4LqRzYP-493" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="(1,N)" vertex="1">
+        <mxCell id="OkaHNvmNrRIdM4LqRzYP-493" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="(1,1)" vertex="1">
           <mxGeometry height="30" width="60" x="6675" y="-1015" as="geometry" />
         </mxCell>
         <mxCell id="OkaHNvmNrRIdM4LqRzYP-494" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="(0,1)" vertex="1">
@@ -1881,7 +1881,7 @@
         <mxCell id="OkaHNvmNrRIdM4LqRzYP-623" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;fontSize=11;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=3;" value="" vertex="1">
           <mxGeometry height="10" width="10" x="6677" y="-1131" as="geometry" />
         </mxCell>
-        <mxCell id="OkaHNvmNrRIdM4LqRzYP-624" edge="1" parent="1" source="OkaHNvmNrRIdM4LqRzYP-448" style="endArrow=none;html=1;rounded=0;strokeWidth=1;exitX=0.564;exitY=0.083;exitDx=0;exitDy=0;exitPerimeter=0;" target="OkaHNvmNrRIdM4LqRzYP-623">
+        <mxCell id="OkaHNvmNrRIdM4LqRzYP-624" edge="1" parent="1" source="OkaHNvmNrRIdM4LqRzYP-448" style="endArrow=none;html=1;rounded=0;strokeWidth=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="OkaHNvmNrRIdM4LqRzYP-623">
           <mxGeometry relative="1" as="geometry">
             <Array as="points" />
             <mxPoint x="6680" y="-1082" as="sourcePoint" />
@@ -1893,7 +1893,7 @@
         <mxCell id="OkaHNvmNrRIdM4LqRzYP-626" parent="1" style="ellipse;whiteSpace=nowrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;fontSize=11;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=3;" value="" vertex="1">
           <mxGeometry height="10" width="10" x="6730" y="-1111" as="geometry" />
         </mxCell>
-        <mxCell id="OkaHNvmNrRIdM4LqRzYP-627" edge="1" parent="1" source="OkaHNvmNrRIdM4LqRzYP-448" style="endArrow=none;html=1;rounded=0;strokeWidth=1;exitX=0.785;exitY=0.056;exitDx=0;exitDy=0;exitPerimeter=0;" target="OkaHNvmNrRIdM4LqRzYP-626">
+        <mxCell id="OkaHNvmNrRIdM4LqRzYP-627" edge="1" parent="1" source="OkaHNvmNrRIdM4LqRzYP-448" style="endArrow=none;html=1;rounded=0;strokeWidth=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;" target="OkaHNvmNrRIdM4LqRzYP-626">
           <mxGeometry relative="1" as="geometry">
             <Array as="points" />
             <mxPoint x="6720" y="-1082" as="sourcePoint" />
