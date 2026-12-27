@@ -22,6 +22,7 @@ function matchesPrefix(pathname: string, prefix: string) {
 
 export function isPublicPath(pathname: string) {
   if (pathname === "/" || pathname === "/login" || pathname === "/register") return true;
+  if (pathname === "/monitora" || pathname.startsWith("/monitora/")) return true;
   if (pathname.startsWith("/invite/")) return true;
   if (pathname.startsWith("/api/auth")) return true;
   return false;
@@ -56,6 +57,7 @@ export function decideAccess(
 
   if (pathname.startsWith("/api/")) {
     if (pathname.startsWith("/api/storage/")) return { type: "allow" };
+    if (pathname.startsWith("/api/models/") || pathname.startsWith("/api/mediapipe/")) return { type: "allow" };
     if (pathname.startsWith("/api/auth") || loggedIn) return { type: "allow" };
     return { type: "redirect", to: "/login" };
   }

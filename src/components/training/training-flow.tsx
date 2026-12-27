@@ -5,6 +5,8 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { VideoPlayer } from "@/components/training/video-player";
 import { CONSENT_VERSION } from "@/lib/consent";
 import { getIntegrations, movementCue, type ConnectionState, type VoiceMode } from "@/lib/integrations";
+import { normalizeExerciseKey, type TrackerTelemetry } from "@/lib/pose/exercise-tracker";
+import { createMediaPipePoseAnalyzer, type MediaPipePoseAnalyzer } from "@/lib/pose/mediapipe-pose-analyzer";
 import { requestLiveToken } from "@/lib/live/client";
 import { applyCoachSpeech, coachPresencePollMs, coachWatchLabel, tokenRenewDelayMs } from "@/lib/live/contract";
 import { createWorkoutSession, postJson } from "@/lib/training/client";
@@ -57,6 +59,8 @@ export function TrainingFlow({
   const sessionIdRef = useRef<string | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const poseRef = useRef<MediaPipePoseAnalyzer | null>(null);
   const storeRef = useRef<OutboxStore>(createMemoryOutbox());
   const savedSets = useRef(new Set<number>());
   const abandoned = useRef(false);
@@ -66,6 +70,11 @@ export function TrainingFlow({
   const [starting, setStarting] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [caption, setCaption] = useState<string | null>(null);
+  const [poseReady, setPoseReady] = useState(false);
+  const [showSkeleton, setShowSkeleton] = useState(true);
+  const showSkeletonRef = useRef(showSkeleton);
+  showSkeletonRef.current = showSkeleton;
+  const [telemetry, setTelemetry] = useState<TrackerTelemetry | null>(null);
   const [countLeft, setCountLeft] = useState(3);
   const [restLeft, setRestLeft] = useState(exercise.restSeconds);
   const [elapsed, setElapsed] = useState(0);
@@ -232,11 +241,49 @@ export function TrainingFlow({
   }, [state.phase, state.setNumber]);
 
   useEffect(() => {
+    if (state.analysis !== "guided") return;
+    poseRef.current ??= createMediaPipePoseAnalyzer();
+    const analyzer = poseRef.current;
+    const stopReady = analyzer.onModelReadyChange(setPoseReady);
+    const stopTelemetry = analyzer.onTelemetry(setTelemetry);
+    void analyzer.preload().catch(() => {
+      setNotice("Modello AI non disponibile. Puoi comunque chiudere la serie manualmente.");
+    });
+    return () => {
+      stopReady();
+      stopTelemetry();
+      analyzer.stop();
+    };
+  }, [state.analysis]);
+
+  useEffect(() => {
+    if (state.analysis !== "guided") return;
+    poseRef.current?.attachCanvas(showSkeleton ? canvasRef.current : null);
+  }, [showSkeleton, state.analysis, state.phase]);
+
+  useEffect(() => {
+    if (state.analysis !== "guided") return;
+    if ((state.phase !== "camera" || state.camera !== "granted") && state.phase !== "countdown") return;
+    const video = videoRef.current;
+    const analyzer = poseRef.current;
+    if (!video || !analyzer || !stream) return;
+    analyzer.attachCanvas(showSkeletonRef.current ? canvasRef.current : null);
+    analyzer.startPreview(video, exercise.analysisKey ?? exercise.id);
+    return () => {
+      analyzer.stop();
+      setTelemetry(null);
+    };
+  }, [exercise.analysisKey, exercise.id, state.analysis, state.camera, state.phase, stream]);
+
+  useEffect(() => {
     if (state.phase !== "set" || state.analysis !== "guided") return;
     const video = videoRef.current;
     if (!video) return;
-    const { pose, voice } = getIntegrations();
+    poseRef.current ??= createMediaPipePoseAnalyzer();
+    const pose = poseRef.current;
+    const { voice } = getIntegrations();
     voice.setMode(stateRef.current.feedbackMode);
+    pose.attachCanvas(showSkeletonRef.current ? canvasRef.current : null);
     try {
       pose.start(video, exercise.analysisKey ?? exercise.id, {
         onRep: (count) => {
@@ -268,6 +315,7 @@ export function TrainingFlow({
     return () => {
       stopSpeaking();
       pose.stop();
+      setTelemetry(null);
       setCaption(null);
     };
   }, [apply, exercise.analysisKey, exercise.id, state.analysis, state.phase, state.setNumber]);
@@ -596,12 +644,24 @@ export function TrainingFlow({
   }
 
   if (state.phase === "camera") {
+    const kind = normalizeExerciseKey(exercise.analysisKey);
+    const framingHint =
+      kind === "squat"
+        ? "Inquadrati di profilo o a 45°, dalla testa ai piedi. Luce da davanti."
+        : kind === "pushup" || kind === "plank"
+          ? "Inquadrati di profilo a terra: spalle, bacino e caviglie ben visibili."
+          : "Inquadra tutto il corpo, dalla testa ai piedi. La luce deve arrivarti da davanti.";
+
     return (
-      <CameraFrame videoRef={videoRef} guide>
+      <CameraFrame videoRef={videoRef} canvasRef={canvasRef} guide>
+        {state.analysis === "guided" ? (
+          <div className="pointer-events-none absolute left-4 top-4 z-10 flex items-center gap-2 rounded-full bg-black/70 px-3 py-1.5 text-xs font-bold text-white">
+            <span className={`h-2 w-2 rounded-full ${poseReady ? "bg-emerald-400" : "bg-amber-400 animate-pulse"}`} />
+            {poseReady ? (telemetry?.phaseLabel ?? "Modello AI pronto") : "Caricamento modello AI..."}
+          </div>
+        ) : null}
         <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 p-4">
-          <p className="text-center text-lg font-bold text-white drop-shadow">
-            Inquadra tutto il corpo, dalla testa ai piedi. La luce deve arrivarti da davanti.
-          </p>
+          <p className="text-center text-lg font-bold text-white drop-shadow">{framingHint}</p>
           {exercise.analysisType === "NONE" ? <ManualNote light /> : null}
           {notice ? <p className="text-center text-base font-semibold text-white">{notice}</p> : null}
           <button type="button" className={primaryClass} disabled={starting} onClick={() => void begin()}>
@@ -624,7 +684,7 @@ export function TrainingFlow({
 
   if (state.phase === "countdown") {
     return (
-      <CameraFrame videoRef={videoRef}>
+      <CameraFrame videoRef={videoRef} canvasRef={canvasRef}>
         {coachBanner}
         <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-[clamp(6rem,30vw,10rem)] font-black text-white drop-shadow">
           {countLeft}
@@ -641,8 +701,15 @@ export function TrainingFlow({
 
   if (state.phase === "set") {
     const manual = state.analysis === "manual";
+    const postureDot =
+      telemetry?.posture === "good"
+        ? "bg-emerald-400"
+        : telemetry?.posture === "warning"
+          ? "bg-amber-400"
+          : "bg-sky-400";
+
     return (
-      <CameraFrame videoRef={videoRef}>
+      <CameraFrame videoRef={videoRef} canvasRef={canvasRef}>
         {coachBanner}
         <p
           className={`pointer-events-none absolute left-3 z-10 text-[clamp(6.5rem,36vw,9rem)] font-black leading-none text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] landscape:text-[clamp(5rem,34vh,8rem)] ${coachLabel ? "top-16" : "top-3"}`}
@@ -663,8 +730,30 @@ export function TrainingFlow({
             <p className="max-w-[11rem] rounded-2xl bg-black/70 px-3 py-2 text-sm font-bold leading-5 text-white">
               Non analizzato · {elapsed}s
             </p>
-          ) : null}
-          <button type="button" className={`min-h-12 rounded-xl bg-black/70 px-4 text-base font-bold text-white ${coachLabel ? "mt-12" : ""}`} onClick={cancelWorkout}>
+          ) : (
+            <div className={`flex flex-col items-end gap-1.5 ${coachLabel ? "mt-12" : ""}`}>
+              <div className="flex items-center gap-2 rounded-2xl bg-black/75 px-3 py-2 text-xs font-bold text-white backdrop-blur-sm">
+                <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${postureDot}`} />
+                <div className="text-right">
+                  <div>{telemetry?.phaseLabel ?? (poseReady ? "Analisi attiva" : "Avvio modello...")}</div>
+                  {telemetry ? (
+                    <div className="text-[11px] font-semibold text-white/80">
+                      {telemetry.primaryMetricLabel}: {telemetry.primaryMetricValue}
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-pressed={showSkeleton}
+                onClick={() => setShowSkeleton((value) => !value)}
+                className="rounded-xl bg-black/70 px-3 py-1.5 text-xs font-bold text-white"
+              >
+                {showSkeleton ? "Scheletro ON" : "Scheletro OFF"}
+              </button>
+            </div>
+          )}
+          <button type="button" className={`min-h-12 rounded-xl bg-black/70 px-4 text-base font-bold text-white ${manual && coachLabel ? "mt-12" : ""}`} onClick={cancelWorkout}>
             Esci
           </button>
         </div>
@@ -806,10 +895,12 @@ function Stage({ title, children, action }: { title: string; children: React.Rea
 
 function CameraFrame({
   videoRef,
+  canvasRef,
   guide = false,
   children,
 }: {
   videoRef: React.RefObject<HTMLVideoElement | null>;
+  canvasRef?: React.RefObject<HTMLCanvasElement | null>;
   guide?: boolean;
   children: React.ReactNode;
 }) {
@@ -823,6 +914,13 @@ function CameraFrame({
         className="absolute inset-0 h-full w-full object-cover"
         style={{ transform: "scaleX(-1)" }}
       />
+      {canvasRef ? (
+        <canvas
+          ref={canvasRef}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          style={{ transform: "scaleX(-1)" }}
+        />
+      ) : null}
       {guide ? <div className="pointer-events-none absolute inset-6 rounded-[2rem] border-2 border-white/80" /> : null}
       {children}
     </section>

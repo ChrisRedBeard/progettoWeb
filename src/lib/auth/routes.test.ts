@@ -39,6 +39,14 @@ describe("safeCallback", () => {
     expect(decideAccess("/api/storage/upload", null)).toEqual({ type: "allow" });
   });
 
+  it("allows /monitora and local model/wasm endpoints without a session", () => {
+    for (const role of roles) {
+      expect(decideAccess("/monitora", role)).toEqual({ type: "allow" });
+      expect(decideAccess("/api/models/pose-landmarker", role)).toEqual({ type: "allow" });
+      expect(decideAccess("/api/mediapipe/wasm/vision_wasm_internal.wasm", role)).toEqual({ type: "allow" });
+    }
+  });
+
   it("sends a logged-in user back to the invite instead of home", () => {
     expect(decideAccess("/login", "ATHLETE", { callbackUrl: "/invite/token" })).toEqual({
       type: "redirect",
