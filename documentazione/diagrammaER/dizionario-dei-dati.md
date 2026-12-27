@@ -1,247 +1,197 @@
 # 3.2 Dizionario dei dati
 
-Spiegazione dei termini usati nel diagramma E-R (`schemaERWeb.drawio.xml`).
+Spiegazione dei termini usati nel database definitivo di FIT AI (`DB DEF WEB.drawio`): il diagramma E-R e lo schema relazionale scritto sullo stesso file.
 
-Un attributo senza indicazione è obbligatorio. `(0,1)` indica un attributo opzionale. La cardinalità `(min,max)` è quella scritta sul ramo dell’entità.
+Un attributo senza indicazione è obbligatorio. `(0,1)` indica un attributo opzionale. La cardinalità `(min,max)` è quella scritta sul ramo dell’entità. Dove il diagramma e il testo relazionale si completano, il dizionario riporta l’unione degli attributi.
 
 ## Entità
 
 ET: Utente
-DESCRIZIONE: entità per le informazioni comuni a chi usa l’applicazione. Generalizzazione totale e sovrapposta `(t,s)` di Atleta e Coach: ogni utente è almeno uno dei due e può essere entrambi.
+DESCRIZIONE: entità per le informazioni comuni a chi usa l’applicazione. Generalizzazione parziale e sovrapposta `(p,s)` di Atleta e Coach: un utente può essere atleta, coach, entrambi, oppure nessuno dei due se è amministratore.
 ATTRIBUTI:
-A1: id_utente (chiave primaria)
+A1: id (chiave primaria)
 A2: nome
 A3: cognome
-A4: email
-A5: foto (0,1)
-A6: genere
-A7: stato (attivo, cancellato; con «cancellato» i dati personali sono rimossi)
+A4: num_telefono
+A5: genere
+A6: data_nascita
+A7: email
+A8: foto (0,1)
+A9: admin (0,1)
+A10: stato
 
 ET: Atleta
-DESCRIZIONE: specializzazione di Utente. È il cliente che si allena, segue le proprie schede e acquista l’abbonamento AI e il servizio di uno o più coach.
+DESCRIZIONE: specializzazione di Utente. È chi si allena, consulta il catalogo, crea schede, avvia allenamenti e può attivare il servizio di un coach.
 ATTRIBUTI:
-A1: altezza
-A2: peso
-A3: obiettivo
-A4: modalita_feedback (completa, solo_critici, spenta)
-A5: data_consenso (0,1; consenso all’uso della camera)
-A6: versione_consenso (0,1)
-Eredita da Utente: id_utente, nome, cognome, genere, email, foto, stato.
+A1: obiettivo
+A2: altezza
+A3: peso
+A4: problemi_motori (0,1)
+A5: consenso_vocale
+A6: consenso_cam
+Eredita da Utente: id, nome, cognome, num_telefono, genere, data_nascita, email, foto, admin, stato.
 
 ET: Coach
-DESCRIZIONE: specializzazione di Utente. È il cliente che prepara esercizi e schede, segue gli atleti e riceve le commissioni.
+DESCRIZIONE: specializzazione di Utente. È chi crea lobby, inviti, cataloghi ed esercizi, assegna schede, carica certificazioni ed eroga il proprio servizio.
 ATTRIBUTI:
-A1: link_social (0,N)
+A1: link_social (0,1)
 A2: livello_esperienza
-A3: tariffa
-Eredita da Utente: id_utente, nome, cognome, genere, email, foto, stato.
+Eredita da Utente: id, nome, cognome, num_telefono, genere, data_nascita, email, foto, admin, stato.
 
-ET: Certificazione
-DESCRIZIONE: entità per una qualifica dichiarata dal coach. È la promozione a entità dell’attributo multivalore «certificazioni».
+ET: Certificazioni
+DESCRIZIONE: qualifica caricata da un coach. Ogni certificazione appartiene a un solo coach.
 ATTRIBUTI:
 A1: id_certificazione (chiave primaria)
 A2: titolo
-A3: ente_rilascio
+A3: ente_di_rilascio
 A4: data_conseguimento
+A5: data_scadenza (0,1)
+A6: stato (presente nello schema relazionale)
 
-ET: Abbonamento AI
-DESCRIZIONE: entità per un periodo di analisi del movimento acquistato da un atleta. Ogni rinnovo è una nuova istanza.
+ET: Abbonamento
+DESCRIZIONE: periodo di accesso sottoscritto da un utente. Il tipo distingue l’abbonamento dell’atleta da quello del coach. Ogni rinnovo è una nuova istanza.
 ATTRIBUTI:
 A1: id_abbonamento (chiave primaria)
-A2: data_inizio
-A3: data_fine
-A4: importo
-A5: stato
-
-ET: Abbonamento coach
-DESCRIZIONE: entità per un periodo di uso degli strumenti da coach. Stessi attributi dell’Abbonamento AI; le due entità si possono generalizzare in Abbonamento `(t,e)`.
-ATTRIBUTI:
-A1: id_abbonamento (chiave primaria)
-A2: data_inizio
-A3: data_fine
-A4: importo
-A5: stato
-
-ET: Invito
-DESCRIZIONE: richiesta inviata da un coach a un atleta per entrare in una lobby. Non è un’associazione: la stessa coppia può avere più inviti nel tempo (rifiutato e rinviato).
-ATTRIBUTI:
-A1: id_invito (chiave primaria)
-A2: data_invio
-A3: stato
-A4: data_risposta (0,1)
-
-ET: Conversazione
-DESCRIZIONE: entità padre di Chat privata e Lobby. Generalizzazione totale ed esclusiva `(t,e)`: una conversazione è o uno a uno o di gruppo. Messaggi e videochiamate si collegano una sola volta al padre.
-ATTRIBUTI:
-A1: id_conversazione (chiave primaria)
-A2: data_creazione
-
-ET: Chat privata
-DESCRIZIONE: specializzazione di Conversazione. Conversazione uno a uno, generata da un invito accettato.
-ATTRIBUTI:
-A1: stato
-A2: data_chiusura (0,1)
-Eredita da Conversazione: id_conversazione, data_creazione.
-
-ET: Lobby
-DESCRIZIONE: specializzazione di Conversazione. Gruppo degli atleti di un coach.
-ATTRIBUTI:
-A1: nome
-A2: descrizione
-A3: max_partecipanti
-Eredita da Conversazione: id_conversazione, data_creazione.
-
-ET: Messaggio
-DESCRIZIONE: entità per un testo inviato in una conversazione. Può citare una sessione di allenamento.
-ATTRIBUTI:
-A1: id_messaggio (chiave primaria)
-A2: testo
-A3: data_ora
-
-ET: Videochiamata
-DESCRIZIONE: entità per una chiamata, di solito svolta in una conversazione. La diretta di allenamento è il caso in cui la conversazione è una lobby; la diretta privata con il solo monitoraggio AI non ha conversazione.
-ATTRIBUTI:
-A1: id_chiamata (chiave primaria)
-A2: inizio
-A3: fine (0,1)
-A4: modalita_privata (boolean; false = il coach può accedere, true = accesso del coach bloccato; l’atleta la cambia in ogni momento)
-
-ET: Pagamento commissione
-DESCRIZIONE: entità per il compenso che un atleta versa al coach per il servizio, con la quota trattenuta dalla piattaforma.
-ATTRIBUTI:
-A1: id_pagamento (chiave primaria)
-A2: data
-A3: importo
-A4: quota_piattaforma
-A5: periodo
+A2: tipo
+A3: data_inizio
+A4: data_fine
 
 ET: Servizio coach
-DESCRIZIONE: rapporto commerciale attivo tra un atleta e un coach, collocato in una lobby. È distinto dall’Abbonamento coach che il coach paga a FIT AI.
+DESCRIZIONE: rapporto a pagamento tra un atleta e un coach, con importo e periodo di validità.
 ATTRIBUTI:
 A1: id_servizio (chiave primaria)
 A2: data_inizio
-A3: data_fine (0,1)
-A4: stato
-A5: tariffa_concordata
+A3: data_fine
+A4: importo
 
-ET: Sessione allenamento
-DESCRIZIONE: entità per un allenamento di un atleta, libero oppure basato su una scheda.
+ET: Lobby
+DESCRIZIONE: gruppo creato da un coach per raccogliere gli atleti che segue. Gli inviti sono riferiti a una lobby.
 ATTRIBUTI:
-A1: id_sessione (chiave primaria)
-A2: inizio
-A3: fine (0,1)
+A1: id_lobby (chiave primaria)
+A2: nome (presente sul diagramma)
+A3: tipo (presente nello schema relazionale)
+A4: descrizione
 
-ET: Monitoraggio AI
-DESCRIZIONE: monitoraggio automatico opzionale di una sessione. Esiste solo se l’atleta lo seleziona e dispone di un Abbonamento AI attivo.
+ET: Invito
+DESCRIZIONE: richiesta inviata da un coach a un atleta per entrare in una lobby. Non è un’associazione: la stessa coppia può avere più inviti nel tempo.
 ATTRIBUTI:
-A1: id_monitoraggio (chiave primaria)
-A2: inizio
-A3: fine (0,1)
-A4: stato
+A1: id_invito (chiave primaria)
+A2: stato
+A3: data_risposta (0,1)
+A4: data_invio (presente nello schema relazionale)
 
-ET: Scheda
-DESCRIZIONE: entità per il programma di esercizi di un atleta. Può essere scritta dal coach, a mano o con l’aiuto dell’AI. Una scheda caricata non si modifica: per aggiornarla se ne carica una nuova e la precedente si chiude. Un atleta può avere più schede aperte; quella attiva è la scheda seguita nella sessione in corso.
+ET: Partecipazione
+DESCRIZIONE: appartenenza nata da un invito accettato. Conserva l’uscita dalla lobby senza cancellare lo storico dell’invito.
 ATTRIBUTI:
-A1: id_scheda (chiave primaria)
+A1: id_partecipazione (chiave primaria)
+A2: data_ora_uscita (0,1)
+
+ET: Catalogo
+DESCRIZIONE: raccolta di esercizi. Può essere il catalogo generale oppure un catalogo istanziato da un coach.
+ATTRIBUTI:
+A1: id_catalogo (chiave primaria)
 A2: nome
-A3: data_creazione (data di caricamento)
-A4: origine (manuale, consigli_AI, generata_AI, coach)
-A5: stato (aperta, chiusa, eliminata)
-A6: nota (0,1; messaggio che accompagna il caricamento, per esempio il motivo dell’aggiornamento)
+A3: tipo
 
 ET: Esercizio
-DESCRIZIONE: entità/tabella degli esercizi riusabili in più schede. L’attributo ambito distingue il catalogo (pubblicato dall’admin del sito, consultabile da tutti) dagli esercizi privati del coach (visibili solo al creatore, non presenti nel catalogo).
+DESCRIZIONE: movimento eseguibile in allenamento. Può stare in un catalogo, essere creato da un coach e avere parametri per l’analisi AI.
 ATTRIBUTI:
 A1: id_esercizio (chiave primaria)
-A2: nome
+A2: titolo
 A3: descrizione
-A4: gruppo_muscolare
-A5: ambito (catalogo, privato)
-A6: stato (attivo, archiviato)
+A4: stato
+A5: categoria (presente sul diagramma)
+A6: analisi_x_ai (0,1)
+A7: fascia_eta_consigliata (0,1)
+A8: video (0,1; presente nello schema relazionale)
+A9: difficolta (presente nello schema relazionale)
+A10: muscolo_prim (presente nello schema relazionale)
+A11: muscolo_sec (0,1; presente nello schema relazionale)
 
-ET: Materiale esercizio
-DESCRIZIONE: entità/tabella per immagini, video e spiegazione collegati a un esercizio. Un esercizio può avere più materiali.
+ET: Parametro_esercizio
+DESCRIZIONE: soglia di controllo del gesto associata a un esercizio. Serve all’analisi AI per riconoscere l’errore.
 ATTRIBUTI:
-A1: id_materiale (chiave primaria)
-A2: tipo (immagine, video, spiegazione)
-A3: contenuto (URL del file oppure testo della spiegazione)
-A4: ordine (0,1)
+A1: id_param (chiave primaria)
+A2: nome
+A3: landmark_rif (0,1)
+A4: valore_min (0,1)
+A5: valore_max (0,1)
+A6: valore_target (0,1)
+A7: tolleranza (0,1)
+A8: unita
+A9: descrizione_errore (0,1)
 
-ET: Esecuzione esercizio
-DESCRIZIONE: entità per una serie svolta dentro una sessione. Conserva il risultato, non la prescrizione della scheda.
+ET: Scheda
+DESCRIZIONE: programma di esercizi seguito da un atleta. Può essere creata dall’atleta oppure assegnata da un coach.
 ATTRIBUTI:
-A1: id_esecuzione (chiave primaria)
-A2: numero_serie (quale serie è questa)
-A3: ripetizioni
-A4: carico
-A5: punteggio_correttezza (0,1; presente solo con monitoraggio AI)
-A6: dati_tracking (0,1; traccia della posa presente solo con monitoraggio AI; gli errori rilevati sono l’entità Errore)
+A1: id_scheda (chiave primaria)
+A2: tipologia
+A3: descrizione
+A4: data_creazione
+A5: data_assegnazione (0,1)
+A6: serie (presente nello schema relazionale)
+A7: ripetizioni (presente nello schema relazionale)
 
-ET: Errore
-DESCRIZIONE: entità per un errore di gesto rilevato durante un’esecuzione. Ha chiave propria perché, nella stessa ripetizione, lo stesso tipo può comparire più di una volta.
+ET: Allenamento
+DESCRIZIONE: sessione svolta da un atleta. Può seguire una scheda, contenere esecuzioni e avere una diretta.
 ATTRIBUTI:
-A1: id_errore (chiave primaria)
-A2: tipo
-A3: ripetizione
-A4: istante
+A1: id_allenamento (chiave primaria)
+A2: tipologia
+A3: stato
 
-ET: Modello AI
-DESCRIZIONE: entità per una versione del modello che valuta le esecuzioni. La versione base non appartiene a un atleta; una versione personalizzata sì.
+ET: Esecuzione
+DESCRIZIONE: serie svolta dentro un allenamento. Conserva ripetizioni, durata, carico e, se l’analisi è attiva, rating ed errori.
 ATTRIBUTI:
-A1: versione (chiave primaria)
-A2: data_addestramento
-A3: accuratezza
+A1: id_esec (chiave primaria)
+A2: n_serie
+A3: n_rep
+A4: durata_sec (0,1)
+A5: peso (0,1)
+A6: rating_ai (0,1)
+A7: errori_rilevati (0,1)
 
-## Associazioni
+ET: Diretta
+DESCRIZIONE: trasmissione avviata dentro un allenamento. Il coach vi partecipa se la visibilità lo consente.
+ATTRIBUTI:
+A1: id_diretta (chiave primaria)
+A2: timestamp_inizio
+A3: timestamp_fine (0,1)
+A4: visibilita
+A5: timestamp_creazione (presente nello schema relazionale)
+A6: stato (presente nello schema relazionale)
 
-REL: Scrive
-DESCRIZIONE: autore del messaggio.
-ENTITÀ: Utente (0,N) — Messaggio (1,1)
+## Relazioni
+
+REL: IS-A
+DESCRIZIONE: specializzazione di Utente in Atleta. Un utente è al massimo un atleta; ogni atleta è un utente.
+ENTITÀ: Utente (0,1) — Atleta (1,1)
 ATTRIBUTI: nessuno
 
-REL: Partecipa
-DESCRIZIONE: presenza di un utente in una videochiamata.
-ENTITÀ: Utente (0,N) — Videochiamata (1,N)
+REL: IS-A
+DESCRIZIONE: specializzazione di Utente in Coach. Un utente è al massimo un coach; ogni coach è un utente. Le due IS-A sono indipendenti.
+ENTITÀ: Utente (0,1) — Coach (1,1)
 ATTRIBUTI: nessuno
 
-REL: Inviato in
-DESCRIZIONE: conversazione che contiene il messaggio.
-ENTITÀ: Messaggio (1,1) — Conversazione (0,N)
+REL: Sottoscrive
+DESCRIZIONE: utente che sottoscrive un abbonamento. Un utente può avere più periodi nel tempo; ogni abbonamento appartiene a un solo utente.
+ENTITÀ: Utente (0,N) — Abbonamento (1,1)
 ATTRIBUTI: nessuno
 
-REL: Svolta in
-DESCRIZIONE: conversazione in cui avviene la videochiamata. La diretta privata con il solo monitoraggio AI non ne ha (V21).
-ENTITÀ: Videochiamata (0,1) — Conversazione (0,N)
+REL: Carica
+DESCRIZIONE: coach che carica una certificazione.
+ENTITÀ: Coach (0,N) — Certificazioni (1,1)
+ATTRIBUTI:
+A1: data_caricamento
+A2: orario
+
+REL: Eroga
+DESCRIZIONE: coach che eroga il servizio.
+ENTITÀ: Coach (0,N) — Servizio coach (1,1)
 ATTRIBUTI: nessuno
 
-REL: Diretta di
-DESCRIZIONE: sessione a cui appartiene una videochiamata di allenamento. Le chiamate non legate a un allenamento e le sessioni senza diretta non partecipano.
-ENTITÀ: Videochiamata (0,1) — Sessione allenamento (0,1)
-ATTRIBUTI: nessuno
-
-REL: Tagga
-DESCRIZIONE: citazione di una sessione dentro un messaggio.
-ENTITÀ: Messaggio (0,1) — Sessione allenamento (0,N)
-ATTRIBUTI: nessuno
-
-REL: Genera
-DESCRIZIONE: chat privata nata da un invito. Solo un invito accettato genera la chat (vincolo V1).
-ENTITÀ: Invito (0,1) — Chat privata (1,1)
-ATTRIBUTI: nessuno
-
-REL: Destinato all’atleta
-DESCRIZIONE: atleta destinatario dell’invito.
-ENTITÀ: Atleta (0,N) — Invito (1,1)
-ATTRIBUTI: nessuno
-
-REL: Inviato da
-DESCRIZIONE: coach che invia l’invito.
-ENTITÀ: Invito (1,1) — Coach (0,N)
-ATTRIBUTI: nessuno
-
-REL: Destinato a
-DESCRIZIONE: lobby nella quale il coach invita l’atleta.
-ENTITÀ: Invito (1,1) — Lobby (0,N)
+REL: Attiva
+DESCRIZIONE: atleta che attiva il servizio del coach.
+ENTITÀ: Atleta (0,N) — Servizio coach (1,1)
 ATTRIBUTI: nessuno
 
 REL: Crea
@@ -249,144 +199,106 @@ DESCRIZIONE: coach che crea la lobby.
 ENTITÀ: Coach (0,N) — Lobby (1,1)
 ATTRIBUTI: nessuno
 
-REL: Membro di
-DESCRIZIONE: appartenenza di un atleta a una lobby. Un atleta può essere membro delle lobby di più coach; uscendo, l’appartenenza cambia stato e registra data_uscita.
-ENTITÀ: Atleta (0,N) — Lobby (0,N)
+REL: Crea
+DESCRIZIONE: coach che crea l’invito. Data e orario di creazione stanno sulla relazione; nello schema relazionale diventano data_invio.
+ENTITÀ: Coach (0,N) — Invito (1,1)
 ATTRIBUTI:
-A1: stato
-A2: data_ingresso (0,1)
-A3: data_uscita (0,1)
-
-REL: Acquista
-DESCRIZIONE: acquisto di un abbonamento AI da parte di un atleta.
-ENTITÀ: Atleta (0,N) — Abbonamento AI (1,1)
-ATTRIBUTI: nessuno (data, importo e stato stanno sull’abbonamento)
-
-REL: Effettua
-DESCRIZIONE: atleta che paga la commissione.
-ENTITÀ: Atleta (0,N) — Pagamento commissione (1,1)
-ATTRIBUTI: nessuno
+A1: data_creazione
+A2: orario
 
 REL: Riceve
-DESCRIZIONE: coach beneficiario della commissione.
-ENTITÀ: Pagamento commissione (1,1) — Coach (0,N)
+DESCRIZIONE: atleta destinatario dell’invito.
+ENTITÀ: Atleta (0,N) — Invito (1,1)
+ATTRIBUTI:
+A1: data_ricezione
+A2: orario
+
+REL: Riferito_a
+DESCRIZIONE: lobby a cui è destinato l’invito.
+ENTITÀ: Invito (1,1) — Lobby (0,N)
 ATTRIBUTI: nessuno
 
-REL: Acquista servizio
-DESCRIZIONE: atleta che acquista il servizio del coach.
-ENTITÀ: Atleta (0,N) — Servizio coach (1,1)
+REL: Associato
+DESCRIZIONE: partecipazione nata da un invito. Solo un invito accettato ha una partecipazione; ogni partecipazione è legata a un solo invito.
+ENTITÀ: Invito (0,1) — Partecipazione (1,1)
 ATTRIBUTI: nessuno
 
-REL: Eroga
-DESCRIZIONE: coach che eroga il servizio.
-ENTITÀ: Coach (0,N) — Servizio coach (1,1)
+REL: Istanzia
+DESCRIZIONE: coach che crea un proprio catalogo. Il catalogo generale non ha coach.
+ENTITÀ: Coach (0,N) — Catalogo (0,1)
 ATTRIBUTI: nessuno
 
-REL: Collocato in
-DESCRIZIONE: lobby nella quale viene gestito il servizio.
-ENTITÀ: Servizio coach (1,1) — Lobby (0,N)
+REL: Consulta
+DESCRIZIONE: atleta che consulta un catalogo.
+ENTITÀ: Atleta (0,1) — Catalogo (0,1)
 ATTRIBUTI: nessuno
 
-REL: Riferito a
-DESCRIZIONE: servizio coach al quale si riferisce il pagamento della commissione.
-ENTITÀ: Pagamento commissione (1,1) — Servizio coach (0,N)
+REL: Contiene
+DESCRIZIONE: esercizi raccolti in un catalogo. Un esercizio appartiene al massimo a un catalogo.
+ENTITÀ: Catalogo (0,N) — Esercizio (0,1)
 ATTRIBUTI: nessuno
 
-REL: Sottoscrive
-DESCRIZIONE: acquisto di un abbonamento coach.
-ENTITÀ: Coach (0,N) — Abbonamento coach (1,1)
+REL: Crea
+DESCRIZIONE: coach che crea un esercizio. Gli esercizi del catalogo generale non hanno coach. Data e orario di creazione stanno sulla relazione.
+ENTITÀ: Coach (0,N) — Esercizio (0,1)
+ATTRIBUTI:
+A1: data_creazione
+A2: orario
+
+REL: Analizza
+DESCRIZIONE: parametri di controllo associati a un esercizio. Un esercizio senza analisi può non averne; ogni parametro appartiene a un solo esercizio.
+ENTITÀ: Esercizio (0,N) — Parametro_esercizio (1,1)
 ATTRIBUTI: nessuno
 
-REL: Possiede
-DESCRIZIONE: certificazione dichiarata da un coach.
-ENTITÀ: Coach (0,N) — Certificazione (1,1)
-ATTRIBUTI: nessuno
-
-REL: Esegue
-DESCRIZIONE: atleta che svolge la sessione.
-ENTITÀ: Atleta (0,N) — Sessione allenamento (1,1)
-ATTRIBUTI: nessuno
-
-REL: Appartiene
-DESCRIZIONE: atleta a cui la scheda è intestata fin dal caricamento; anche la scheda del coach è per un atleta preciso.
-ENTITÀ: Atleta (0,N) — Scheda (1,1)
+REL: Crea
+DESCRIZIONE: atleta che crea una propria scheda. Una scheda assegnata dal coach può non essere stata creata dall’atleta.
+ENTITÀ: Atleta (0,N) — Scheda (0,1)
 ATTRIBUTI: nessuno
 
 REL: Assegna
-DESCRIZIONE: coach che consegna la scheda. Una scheda scritta dall’atleta non ha coach. Chiudere l’assegnazione termina il seguito del coach su quella scheda, ma la scheda resta aperta all’atleta (V23).
+DESCRIZIONE: coach che assegna la scheda. Una scheda creata dall’atleta può non avere coach.
 ENTITÀ: Coach (0,N) — Scheda (0,1)
+ATTRIBUTI: nessuno (data_assegnazione sta sulla Scheda)
+
+REL: Compone-Composta
+DESCRIZIONE: esercizi previsti da una scheda, con la prescrizione. Una scheda si carica con almeno un esercizio.
+ENTITÀ: Scheda (1,N) — Esercizio (0,N)
 ATTRIBUTI:
-A1: data_assegnazione
-A2: stato
-A3: data_fine (0,1)
+A1: serie
+A2: ripetizioni
+A3: tempo
+A4: ordine (presente nello schema relazionale)
 
-REL: Redige
-DESCRIZIONE: coach autore della scheda. È distinta da Assegna perché una scheda può essere redatta prima di essere consegnata.
-ENTITÀ: Coach (0,N) — Scheda (0,1)
-ATTRIBUTI: nessuno
+REL: Avvia
+DESCRIZIONE: atleta che avvia l’allenamento.
+ENTITÀ: Atleta (0,N) — Allenamento (1,1)
+ATTRIBUTI:
+A1: data_avvio
+A2: orario_avvio
+A3: orario_fine
 
-REL: Basata su
-DESCRIZIONE: scheda seguita in una sessione. Una sessione libera non ha scheda.
-ENTITÀ: Sessione allenamento (0,1) — Scheda (0,N)
-ATTRIBUTI: nessuno
-
-REL: Include
-DESCRIZIONE: serie contenute in una sessione. Una sessione interrotta subito può non averne.
-ENTITÀ: Sessione allenamento (0,N) — Esecuzione esercizio (1,1)
-ATTRIBUTI: nessuno
-
-REL: Monitora
-DESCRIZIONE: monitoraggio AI opzionale associato alla sessione.
-ENTITÀ: Sessione allenamento (0,1) — Monitoraggio AI (1,1)
-ATTRIBUTI: nessuno
-
-REL: Autorizzato da
-DESCRIZIONE: abbonamento AI attivo che autorizza il monitoraggio.
-ENTITÀ: Abbonamento AI (0,N) — Monitoraggio AI (1,1)
-ATTRIBUTI: nessuno
-
-REL: Crea esercizio
-DESCRIZIONE: coach autore di un esercizio privato. Gli esercizi del catalogo (ambito = catalogo) non hanno coach; quelli privati sì.
-ENTITÀ: Coach (0,N) — Esercizio (0,1)
-ATTRIBUTI: nessuno
-
-REL: Illustra
-DESCRIZIONE: materiali (immagini, video, spiegazione) di un esercizio.
-ENTITÀ: Esercizio (0,N) — Materiale esercizio (1,1)
+REL: Segue
+DESCRIZIONE: scheda seguita in un allenamento. Un allenamento libero non ha scheda.
+ENTITÀ: Allenamento (0,1) — Scheda (0,N)
 ATTRIBUTI: nessuno
 
 REL: Comprende
-DESCRIZIONE: esercizi previsti da una scheda, con la prescrizione. L’atleta sceglie solo esercizi del catalogo; il coach può scegliere anche i propri privati. In entrambi i casi abbinano serie, ripetizioni e tempo. Una scheda si carica con almeno un esercizio.
-ENTITÀ: Scheda (1,N) — Esercizio (0,N)
+DESCRIZIONE: esecuzioni contenute in un allenamento. Un allenamento interrotto subito può non averne.
+ENTITÀ: Allenamento (0,N) — Esecuzione (1,1)
+ATTRIBUTI: nessuno
+
+REL: Riferita_a
+DESCRIZIONE: esercizio a cui si riferisce l’esecuzione.
+ENTITÀ: Esecuzione (0,1) — Esercizio (0,N)
+ATTRIBUTI: nessuno
+
+REL: Avviata_in
+DESCRIZIONE: diretta avviata dentro un allenamento. Un allenamento ha al massimo una diretta; ogni diretta appartiene a un solo allenamento.
+ENTITÀ: Allenamento (0,1) — Diretta (1,1)
+ATTRIBUTI: nessuno
+
+REL: Partecipa
+DESCRIZIONE: coach che entra nella diretta. La partecipazione registra il timestamp di ingresso.
+ENTITÀ: Coach (0,1) — Diretta (0,1)
 ATTRIBUTI:
-A1: serie (quante serie svolgere)
-A2: ripetizioni
-A3: tempo (durata da eseguire)
-A4: carico (0,1)
-A5: recupero (0,1)
-A6: ordine
-
-REL: Relativa a
-DESCRIZIONE: esercizio a cui si riferisce l’esecuzione (di catalogo o privato del coach).
-ENTITÀ: Esecuzione esercizio (1,1) — Esercizio (0,N)
-ATTRIBUTI: nessuno
-
-REL: Rileva
-DESCRIZIONE: errori di gesto osservati in un’esecuzione.
-ENTITÀ: Esecuzione esercizio (0,N) — Errore (1,1)
-ATTRIBUTI: nessuno
-
-REL: Valuta
-DESCRIZIONE: versione del modello che ha giudicato l’esecuzione.
-ENTITÀ: Esecuzione esercizio (0,1) — Modello AI (0,N)
-ATTRIBUTI: nessuno
-
-REL: Addestra
-DESCRIZIONE: uso delle esecuzioni come dati di addestramento di una versione del modello.
-ENTITÀ: Esecuzione esercizio (0,N) — Modello AI (0,N)
-ATTRIBUTI: nessuno
-
-REL: Personalizza
-DESCRIZIONE: atleta a cui appartiene una versione personalizzata del modello. Il modello base non ha atleta.
-ENTITÀ: Atleta (0,N) — Modello AI (0,1)
-ATTRIBUTI: nessuno
+A1: timestamp_partecipazione
