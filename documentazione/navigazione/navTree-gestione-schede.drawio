@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Copilot">
   <diagram id="coach-schede-navigation" name="Gestione schede - Coach">
-    <mxGraphModel dx="1638" dy="736" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+    <mxGraphModel dx="1500" dy="822" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -19,7 +19,7 @@
         <mxCell id="n-parametri" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#D5E8D4,#314730);strokeColor=light-dark(#D5E8D4,#40672A);" value="&lt;b&gt;Parametri scheda&lt;/b&gt;&lt;br&gt;serie, ripetizioni, tempo, nota, data" vertex="1">
           <mxGeometry height="80" width="170" x="270" y="680" as="geometry" />
         </mxCell>
-        <mxCell id="n-dettaglio" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#D5E8D4,#314730);strokeColor=light-dark(#D5E8D4,#40672A);" value="&lt;b&gt;Dettaglio scheda&lt;/b&gt;&lt;br&gt;VD - esercizi e parametri" vertex="1">
+        <mxCell id="n-dettaglio" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#D5E8D4,#314730);strokeColor=light-dark(#D5E8D4,#40672A);" value="&lt;b&gt;Dettaglio scheda&lt;/b&gt;&lt;br&gt;VD - esercizi" vertex="1">
           <mxGeometry height="80" width="170" x="695" y="510" as="geometry" />
         </mxCell>
         <mxCell id="n-nuova-versione" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#D5E8D4,#314730);strokeColor=light-dark(#D5E8D4,#40672A);" value="&lt;b&gt;Nuova versione&lt;/b&gt;&lt;br&gt;VD - caricamento sostitutivo" vertex="1">

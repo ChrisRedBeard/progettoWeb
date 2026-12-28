@@ -1,0 +1,361 @@
+<mxfile host="app.diagrams.net" agent="Copilot" pages="2">
+  <diagram id="atleta-albero-completo-vevd" name="1 - Albero completo atleta">
+    <mxGraphModel dx="622" dy="336" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#ffcd28;strokeColor=#d79b00;gradientColor=#ffa500;" value="&lt;b&gt;Legenda&lt;/b&gt;&lt;br&gt;VE = vista elenco&lt;br&gt;VD = vista di dettaglio&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="125" width="230" x="765" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="area" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Area atleta&lt;/b&gt;" vertex="1">
+          <mxGeometry height="110" width="260" x="1130" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="esplora" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Esplora Esercizi&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="190" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="catalogo-ve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Catalogo - VE&lt;/b&gt;&lt;br&gt;elenco elementi pubblicati" vertex="1">
+          <mxGeometry height="70" width="180" x="110" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="catalogo-vd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Catalogo - VD&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="110" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="esercizio-ve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Esercizio - VE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="180" x="320" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="esercizio-vd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Esercizio - VD&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="320" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="scheda" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Scheda&lt;/b&gt;&lt;br&gt;funzionalità rappresentata" vertex="1">
+          <mxGeometry height="60" width="260" x="650" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="scheda-ve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Scheda - VE&lt;/b&gt;&lt;br&gt;schede consultabili" vertex="1">
+          <mxGeometry height="70" width="180" x="570" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="scheda-vd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Scheda - VD&lt;/b&gt;&lt;br&gt;esercizi e parametri" vertex="1">
+          <mxGeometry height="70" width="180" x="570" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="allenamento-ve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Allenamento - VE&lt;/b&gt;&lt;br&gt;sessioni proprie" vertex="1">
+          <mxGeometry height="70" width="180" x="790" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="allenamento-vd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Allenamento - VD&lt;/b&gt;&lt;br&gt;sessione selezionata" vertex="1">
+          <mxGeometry height="70" width="180" x="790" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="esecuzione-ve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;Esecuzione - VE&lt;/b&gt;&lt;br&gt;esecuzioni proprie" vertex="1">
+          <mxGeometry height="70" width="180" x="790" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="tracking" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Stati dell&#39;esercizio/tracking&lt;br&gt;(non è una VD)" vertex="1">
+          <mxGeometry height="70" width="180" x="790" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="inviti" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Inviti&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="1260" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="invito-ve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Invito - VE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="1040" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="invito-vd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Invito - VD&lt;/b&gt;" vertex="1">
+          <mxGeometry height="110" width="180" x="1040" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="coach-vd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Coach - VD&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="1040" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="partecipazione-ve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;gradientColor=#b3b3b3;" value="&lt;b&gt;Partecipazione - VE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="1270" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="lobby-ve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Lobby - VE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="170" x="1480" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="lobby-vd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Lobby - VD&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="1470" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="profilo" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Profilo / Impostazioni&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="230" x="1740" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="atleta-ve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Atleta - VE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="1650" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="atleta-vd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Atleta - VD&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="1650" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="diretta-ve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Diretta - VE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="2100" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="diretta-vd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Diretta - VD&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="2100" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="abbonamento-ve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Abbonamento - VE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="1880" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="servizio-ve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;Servizio Coach - VE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="2320" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="selected" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Ramo evidenziato: Scheda → Allenamento → Esercizio → Esecuzioni / tracking&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="500" x="570" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="e-area-esplora" edge="1" parent="1" source="area" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="esplora">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-esplora-catalogo" edge="1" parent="1" source="esplora" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="catalogo-ve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-catalogo-vd" edge="1" parent="1" source="catalogo-ve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="catalogo-vd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-esplora-esercizio" edge="1" parent="1" source="esplora" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="esercizio-ve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-esercizio-vd" edge="1" parent="1" source="esercizio-ve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="esercizio-vd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-area-scheda" edge="1" parent="1" source="area" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="scheda">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-scheda-ve" edge="1" parent="1" source="scheda" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="scheda-ve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-scheda-vd" edge="1" parent="1" source="scheda-ve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="scheda-vd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-allenamento-ve" edge="1" parent="1" source="scheda" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="allenamento-ve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-allenamento-vd" edge="1" parent="1" source="allenamento-ve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="allenamento-vd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-esecuzione" edge="1" parent="1" source="allenamento-vd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="esecuzione-ve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-tracking" edge="1" parent="1" source="esecuzione-ve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=3;strokeColor=#82b366;curved=0;" target="tracking">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-area-inviti" edge="1" parent="1" source="area" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="inviti">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-invito-ve" edge="1" parent="1" source="inviti" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="invito-ve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-invito-vd" edge="1" parent="1" source="invito-ve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="invito-vd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-coach" edge="1" parent="1" source="invito-vd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;curved=0;dashed=1;" target="coach-vd">
+          <mxGeometry relative="1" x="0.6727" as="geometry" />
+        </mxCell>
+        <mxCell id="e-partecipazione" edge="1" parent="1" source="inviti" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="partecipazione-ve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-lobby-ve" edge="1" parent="1" source="invito-vd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;curved=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="lobby-ve">
+          <mxGeometry relative="1" x="0.6" as="geometry">
+            <Array as="points">
+              <mxPoint x="1470" y="635" />
+              <mxPoint x="1470" y="630" />
+            </Array>
+            <mxPoint x="1300" y="390" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4jEoOnWFXyNDpauPGzVG-11" connectable="0" parent="e-lobby-ve" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="accetta" vertex="1">
+          <mxGeometry relative="1" x="0.0792" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-lobby-vd" edge="1" parent="1" source="lobby-ve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="lobby-vd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-area-profilo" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;entryX=0;entryY=0.5;entryDx=0;entryDy=0;curved=0;">
+          <mxGeometry relative="1" x="0.1619" as="geometry">
+            <Array as="points">
+              <mxPoint x="1590" y="220" />
+              <mxPoint x="1590" y="130" />
+            </Array>
+            <mxPoint x="1390" y="220" as="sourcePoint" />
+            <mxPoint x="1740" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-atleta-ve" edge="1" parent="1" source="profilo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="atleta-ve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-atleta-vd" edge="1" parent="1" source="atleta-ve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="atleta-vd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-diretta-ve" edge="1" parent="1" source="profilo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="diretta-ve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-diretta-vd" edge="1" parent="1" source="diretta-ve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="diretta-vd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-abbonamento" edge="1" parent="1" source="profilo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="abbonamento-ve">
+          <mxGeometry relative="1" x="-0.2889" as="geometry">
+            <Array as="points">
+              <mxPoint x="1855" y="195" />
+              <mxPoint x="1920" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-servizio" edge="1" parent="1" source="profilo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;curved=0;" target="servizio-ve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4jEoOnWFXyNDpauPGzVG-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1ba1e2;strokeColor=#006EAF;fontColor=#ffffff;" value="&lt;b&gt;dashboard&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="130" x="1250" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="4jEoOnWFXyNDpauPGzVG-3" edge="1" parent="1" source="4jEoOnWFXyNDpauPGzVG-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;curved=0;" target="area">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4jEoOnWFXyNDpauPGzVG-4" connectable="0" parent="4jEoOnWFXyNDpauPGzVG-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="login" vertex="1">
+          <mxGeometry relative="1" x="-0.1018" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4jEoOnWFXyNDpauPGzVG-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;homePage&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="220" x="1150" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="4jEoOnWFXyNDpauPGzVG-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;gradientColor=#b3b3b3;" value="" vertex="1">
+          <mxGeometry height="30" width="40" x="775" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="4jEoOnWFXyNDpauPGzVG-7" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Non visibile allo stakeholder" vertex="1">
+          <mxGeometry height="30" width="130" x="803" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="4jEoOnWFXyNDpauPGzVG-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1ba1e2;strokeColor=#006EAF;fontColor=#ffffff;" value="&lt;b&gt;Coach&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="70" x="1140" y="650" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="atleta-percorso-tracking-vevd" name="2 - Allenamento e tracking">
+    <mxGraphModel dx="2200" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="q0" value="&lt;b&gt;Area atleta&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="30" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q1" value="&lt;b&gt;Scheda - VE&lt;/b&gt;&lt;br&gt;/workout" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="140" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="q2" value="&lt;b&gt;Scheda - VD&lt;/b&gt;&lt;br&gt;scheda attiva e esercizi assegnati" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="260" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="q3" value="&lt;b&gt;Esercizio - VE&lt;/b&gt;&lt;br&gt;elenco degli esercizi nella scheda" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="390" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="q4" value="&lt;b&gt;Esercizio - VD&lt;/b&gt;&lt;br&gt;descrizione e parametri; azione &quot;Inizia&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="520" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="q5" value="&lt;b&gt;Allenamento - VD&lt;/b&gt;&lt;br&gt;flusso dell&#39;esercizio selezionato" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="650" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="q6" value="Video/spiegazione" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="790" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q7" value="Video esecuzione" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="790" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q8" value="Parametri allenamento" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="790" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q9" value="&lt;b&gt;Consenso camera&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="670" y="790" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q10" value="&lt;b&gt;Permesso camera&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="880" y="790" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q11" value="&lt;b&gt;Pre-view tracking&lt;/b&gt;&lt;br&gt;modello MediaPipe pronto" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="790" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="q12" value="Conto alla rovescia" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="790" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q13" value="&lt;b&gt;Serie / tracking attivo&lt;/b&gt;&lt;br&gt;pose, skeleton, rep, form score" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="790" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="q14" value="Tracking perso" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="930" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q15" value="Tracking recuperato" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1710" y="930" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q16" value="Errore movimento + feedback" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="1030" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q17" value="Riposo tra serie" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="1030" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q18" value="&lt;b&gt;Esecuzione - VE&lt;/b&gt;&lt;br&gt;risultati della sessione" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="930" y="1030" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="q19" value="&lt;b&gt;Allenamento - VE&lt;/b&gt;&lt;br&gt;sessione nello storico" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1030" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="q20" value="&lt;b&gt;Allenamento - VD&lt;/b&gt;&lt;br&gt;dettaglio sessione" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="1030" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="q21" value="&lt;i&gt;Nota: tracking, stato camera, skeleton e feedback sono stati/azioni del flusso. Nel documento fornito non sono una vista VE o VD.&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1190" width="720" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="qe0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q0" target="q1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q1" target="q2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q2" target="q3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q3" target="q4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q4" target="q5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q5" target="q6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q6" target="q7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q7" target="q8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q8" target="q9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q9" target="q10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q10" target="q11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q11" target="q12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q12" target="q13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q13" target="q14" value="tracking perso">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q14" target="q15" value="recupero">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;" edge="1" parent="1" source="q15" target="q13" value="riprendi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q13" target="q16" value="errore rilevato">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;" edge="1" parent="1" source="q16" target="q13" value="continua">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q13" target="q17" value="serie completata">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q17" target="q18" value="sessione completata">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q18" target="q19" value="consultare storico">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="q19" target="q20" value="seleziona sessione">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
