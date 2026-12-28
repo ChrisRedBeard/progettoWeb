@@ -76,6 +76,7 @@
   <line class="line-coach" x1="1400" y1="1085" x2="1200" y2="1085"/>
   <line class="line-coach" x1="1400" y1="1260" x2="1200" y2="1260"/>
   <line class="line-coach" x1="1400" y1="1455" x2="1200" y2="1455"/>
+  <line class="line-coach" x1="1400" y1="1680" x2="1200" y2="1680"/>
   <line class="line-coach" x1="1400" y1="1870" x2="1200" y2="1870"/>
   <line class="line-coach" x1="1400" y1="2050" x2="1200" y2="2050"/>
 
@@ -214,6 +215,10 @@
     <text y="88">• Consulta servizi erogati</text>
   </g>
 
+  <g class="sub" transform="translate(920 1672)">
+    <text>• Consulta allenamenti atleta</text>
+  </g>
+
   <g class="sub" transform="translate(920 1815)">
     <text>• Crea lobby</text>
     <text y="22">• Consulta lobby</text>
@@ -229,5 +234,5 @@
   </g>
 
   <text class="hint" x="740" y="2210">Ogni riga = un goal. Sinistra: subgoal Atleta. Destra: subgoal Coach.</text>
-  <text class="hint" x="740" y="2238">Allenamento solo Atleta · Lobby solo Coach</text>
+  <text class="hint" x="740" y="2238">Lobby solo Coach</text>
 </svg>
