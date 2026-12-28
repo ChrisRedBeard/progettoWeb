@@ -66,6 +66,7 @@
   <line class="line" x1="80" y1="1260" x2="280" y2="1260"/>
   <line class="line" x1="80" y1="1455" x2="280" y2="1455"/>
   <line class="line" x1="80" y1="1680" x2="280" y2="1680"/>
+  <line class="line" x1="80" y1="2050" x2="280" y2="2050"/>
 
   <!-- rami Coach: dalla spina verso i goal, punta a sinistra -->
   <line class="line-coach" x1="1400" y1="350" x2="1200" y2="350"/>
@@ -160,6 +161,10 @@
     <text y="88">• Chiude sessione</text>
   </g>
 
+  <g class="sub" transform="translate(300 2042)">
+    <text>• Consulta Certificazione coach</text>
+  </g>
+
   <!-- Coach subgoals -->
   <g class="sub" transform="translate(920 285)">
     <text>• Registra anagrafica</text>
@@ -224,5 +229,5 @@
   </g>
 
   <text class="hint" x="740" y="2210">Ogni riga = un goal. Sinistra: subgoal Atleta. Destra: subgoal Coach.</text>
-  <text class="hint" x="740" y="2238">Allenamento solo Atleta · Lobby e Certificazioni solo Coach</text>
+  <text class="hint" x="740" y="2238">Allenamento solo Atleta · Lobby solo Coach</text>
 </svg>
